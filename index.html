@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكنو ستور | المتجر التقني المتكامل</title>
+    <!-- استدعاء الأيقونات والخط العربي المحلي الأنيق -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Almarai', sans-serif;
+        }
+
+        :root {
+            --primary-color: #007bff;
+            --dark-blue: #0b1b3d; /* اللون الكحلي الفخم لشريط التنقل */
+            --dark-color: #1a1a1a;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --heart-color: #e74c3c;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- ١. منطقة اسم المتجر العريض فوق الخط الكحلي --- */
+        .brand-header {
+            background-color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .main-logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            letter-spacing: 1px;
+        }
+        .main-logo span {
+            color: var(--primary-color);
+        }
+        .main-logo i {
+            margin-left: 8px;
+            color: var(--primary-color);
+        }
+
+        /* --- ٢. الخط الكحلي للي يجمع الأقسام والسلة وتسجيل الدخول --- */
+        .navy-navigation-bar {
+            background-color: var(--dark-blue);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .nav-bar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+        
+        /* الطرف الأيمن: القائمة الرئيسية */
+        .nav-right-side {
+            display: flex;
+            align-items: center;
+        }
+        .main-nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        .main-nav-links li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            transition: 0.2s;
+            cursor: pointer;
+            padding-bottom: 4px;
+        }
+        .main-nav-links li a.active, .main-nav-links li a:hover {
+            opacity: 1;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* الطرف الأيسر: السلة وتسجيل الدخول والقلب */
+        .nav-left-side {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .top-action-link {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            transition: 0.2s;
+            position: relative;
+        }
+        .top-action-link:hover {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+        .badge-count {
+            background-color: var(--primary-color);
+            color: #fff;
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            left: -12px;
+        }
+
+        /* الأقسام والصفحات */
+        .page {
+            display: none;
+            padding: 25px 0 60px;
+        }
+        .page.active {
+            display: block;
+        }
+
+        .hero { background: linear-gradient(135deg, #1a1a1a 0%, #007bff 100%); color: #fff; padding: 45px 15px; text-align: center; border-radius: 10px; margin-bottom: 20px; }
+        .hero h1 { font-size: 1.8rem; margin-bottom: 8px; }
+        .hero p { font-size: 0.95rem; margin-bottom: 15px; opacity: 0.9; }
+        .btn { display: inline-block; background-color: #fff; color: var(--primary-color); padding: 8px 24px; text-decoration: none; border-radius: 25px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+
+        .category-tabs { display: flex; justify-content: center; gap: 6px; margin: 20px 0; flex-wrap: wrap; }
+        .tab-btn { background-color: #fff; border: 1px solid #ddd; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: 700; font-size: 0.8rem; transition: 0.2s; }
+        .tab-btn.active { background-color: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+
+        .section-title { text-align: center; margin: 25px 0 15px; font-size: 1.4rem; font-weight: 700; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; }
+        .product-card { background-color: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; flex-direction: column; position: relative; }
+        
+        .wishlist-heart { position: absolute; top: 8px; left: 8px; background: rgba(255,255,255,0.8); padding: 5px; border-radius: 50%; cursor: pointer; color: #ccc; transition: 0.2s; font-size: 0.9rem; z-index: 5; }
+        .wishlist-heart.liked { color: var(--heart-color); }
+
+        .product-img img { width: 100%; height: 120px; object-fit: cover; background-color: #f0f0f0; }
+        .product-info { padding: 10px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-info h4 { font-size: 0.8rem; margin-bottom: 4px; color: #333; line-height: 1.3; height: 34px; overflow: hidden; font-weight: 700; }
+        .product-info .price { display: block; color: var(--primary-color); font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+        .add-to-cart-btn { background-color: var(--dark-color); color: #fff; border: none; padding: 7px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 0.75rem; font-weight: 700; }
+
+        /* صفحة الحساب والسلة الجانبية */
+        .account-container { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+        .account-sidebar-menu { background: #fff; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .user-avatar i { font-size: 2.5rem; color: var(--primary-color); }
+        .account-sidebar-menu ul { list-style: none; display: flex; justify-content: space-around; margin-top: 10px; border-top: 1px solid #eee; padding-top: 8px; }
+        .account-sidebar-menu ul li { font-size: 0.8rem; font-weight: 700; color: #666; }
+        .account-content { background: #fff; padding: 15px; border-radius: 8px; }
+        .order-card { border: 1px solid #eee; padding: 12px; border-radius: 6px; margin-top: 10px; }
+        .order-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: bold; }
+        .status { background-color: #d4edda; color: #155724; padding: 1px 6px; border-radius: 10px; font-size: 0.7rem; }
+
+        .cart-sidebar { position: fixed; top: 0; left: -100%; width: 100%; max-width: 340px; height: 100%; background: #fff; box-shadow: 5px 0 15px rgba(0,0,0,0.1); z-index: 150; transition: 0.3s; padding: 15px; display: flex; flex-direction: column; }
+        .cart-sidebar.open { left: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 10px 0; }
+        .empty-msg { text-align: center; color: #999; margin-top: 20px; font-size: 0.85rem; }
+        .cart-footer { border-top: 1px solid #eee; padding-top: 8px; }
+        .coupon-section { display: flex; gap: 5px; margin-bottom: 8px; }
+        .coupon-section input { flex: 1; padding: 5px; border: 1px solid #ccc; border-radius: 4px; text-align: center; font-size: 0.75rem; }
+        .coupon-section button { background: var(--dark-color); color: #fff; border: none; padding: 5px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; }
+        .total-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 0.8rem; }
+        .final-total { border-top: 1px dashed #eee; padding-top: 6px; font-weight: 700; font-size: 1rem; }
+        .checkout-btn { background: var(--primary-color); color: #fff; border: none; width: 100%; padding: 8px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; }
+
+        footer { background-color: var(--dark-color); color: #fff; text-align: center; padding: 12px; margin-top: 30px; font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+
+    <!-- ١. هيدر اسم المتجر بخط عريض فوق الخط الكحلي -->
+    <div class="brand-header">
+        <div class="container">
+            <div class="main-logo">
+                <i class="fa-solid fa-bolt"></i>تكنو<span>ستور</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ٢. الخط الكحلي الفخم (يحتوي على الأقسام باليمين، والسلة وتسجيل الدخول باليسار) -->
+    <div class="navy-navigation-bar">
+        <div class="container nav-bar-container">
+            <!-- الطرف الأيمن: الرئيسية والأقسام وحسابي -->
+            <div class="nav-right-side">
+                <ul class="main-nav-links">
+                    <li><a href="#" class="nav-link active" data-page="home-page">الرئيسية</a></li>
+                    <li><a href="#" class="nav-link" data-page="categories-page">الأقسام</a></li>
+                    <li><a href="#" class="nav-link" data-page="account-page">حسابي</a></li>
+                </ul>
+            </div>
+            <!-- الطرف الأيسر: السلة وتسجيل الدخول والمفضلة -->
+            <div class="nav-left-side">
+                <span class="top-action-link" id="wishlist-btn" style="color: var(--heart-color);"><i class="fa-solid fa-heart"></i> المفضلة <span id="wishlist-count">0</span></span>
+                <span class="top-action-link" onclick="openCartSidebar()"><i class="fa-solid fa-cart-shopping"></i> السلة <span class="badge-count" id="cart-count">0</span></span>
+                <span class="top-action-link" onclick="goToAccountPage()"><i class="fa-solid fa-user-lock"></i> تسجيل الدخول</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <div id="home-page" class="page active">
+        <div class="container">
+            <section class="hero">
+                <h1>مستقبل التقنية بين يديك</h1>
+                <p>تصفح أضخم تشكيلة منتجات؛ 5 أقسام رئيسية تحتوي على 50 منتجاً تقنياً مميزاً.</p>
+                <a href="#" class="btn" id="hero-shop-btn">عرض كافة الأقسام</a>
+            </section>
+            <h3 class="section-title">أبرز العروض الأسبوعية 🔥</h3>
+            <div class="products-grid" id="featured-products"></div>
+        </div>
+    </div>
+
+    <!-- صفحة الأقسام (5 أقسام لكل قسم 10 منتجات) -->
+    <div id="categories-page" class="page">
+        <div class="container">
+            <h3 class="section-title">تصفح المنتجات الـ 50</h3>
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="all">الكل (50)</button>
+                <button class="tab-btn" data-category="phones">الهواتف (10)</button>
+                <button class="tab-btn" data-category="laptops">الحواسيب (10)</button>
+                <button class="tab-btn" data-category="audio">الصوتيات (10)</button>
+                <button class="tab-btn" data-category="gaming">الألعاب (10)</button>
+                <button class="tab-btn" data-category="smart-home">المنزل الذكي (10)</button>
+            </div>
+            <div class="products-grid" id="all-products-grid"></div>
+        </div>
+    </div>
+
+    <!-- صفحة حسابي -->
+    <div id="account-page" class="page">
+        <div class="container account-container">
+            <div class="account-sidebar-menu">
+                <div class="user-avatar">
+                    <i class="fa-solid fa-circle-user"></i>
+                    <h4>دانيا أحمد</h4>
+                    <p>عميل مميز لدى المتجر ⭐</p>
+                </div>
+                <ul>
+                    <li><i class="fa-solid fa-box"></i> طلباتي</li>
+                    <li><i class="fa-solid fa-wallet"></i> المحفظة (150 ر.س)</li>
+                </ul>
+            </div>
+            <div class="account-content">
+                <h3>السجل الأخير للعمليات</h3>
+                <div class="order-card">
+                    <div class="order-header">
+                        <span>طلب رقم #10943</span>
+                        <span class="status">تم التوصيل للرياض</span>
+                    </div>
+                    <p style="font-size:0.75rem; color:#666; margin-top:4px;">شراء ساعة ذكية رياضية متطورة مقاومة للماء</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- سلة المشتريات الجانبية -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>سلة المشتريات</h3>
+            <i class="fa-solid fa-xmark" id="close-cart" style="cursor:pointer;"></i>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-msg">السلة فارغة حالياً</p>
+        </div>
+        <div class="cart-footer">
+            <div class="coupon-section">
+                <input type="text" id="coupon-input" placeholder="كود الخصم (TECH10)">
+                <button id="apply-coupon-btn">تطبيق</button>
+            </div>
+            <div class="total-row">
+                <span>المجموع الفرعي:</span>
+                <span id="subtotal-price">0 ر.س</span>
+            </div>
+            <div class="total-row" id="discount-row" style="display: none; color: #e74c3c;">
+                <span>الخصم (10%):</span>
+                <span id="discount-amount">-0 ر.س</span>
+            </div>
+            <div class="total-row final-total">
+                <span>الإجمالي النهائي:</span>
+                <span id="cart-total">0 ر.س</span>
+            </div>
+            <button class="checkout-btn" id="checkout-submit-btn">تأكيد وإتمام الشراء</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 جميع الحقوق محفوظة لمتجر تكنو ستور المحلي.</p>
+    </footer>
+
+    <!-- قواعد البيانات البرمجية والنظام الداخلي الذكي -->
+    <script>
+        const productsData = [
+            // الهواتف (10)
+            { id: 1, name: "آيفون 15 برو ماكس 256 جيجا", price: 4899, category: "phones", featured: true, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" },
+            { id: 2, name: "سامسونج جالكسي S24 الترا الذكي", price: 4299, category: "phones", featured: true, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300" },
+            { id: 3, name: "جوجل بكسل 8 برو عالي الدقة", price: 3199, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300" },
+            { id: 4, name: "هاتف شاومي 14 الترا جودة ممتازة", price: 2999, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1565630916779-e303be97b6f5?w=300" },
+            { id: 5, name: "ون بلس 12 بشاشة عملاقة هيدرو", price: 2799, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" },
+            { id: 6, name: "هاتف نوت بلس اقتصادي وعملي", price: 899, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300" },
+            { id: 7, name: "هاتف قابل للطي هيدرا فليب", price: 3500, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300" },
+            { id: 8, name: "آيفون SE المطور الإصدار الجديد", price: 1799, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300" },
+            { id: 9, name: "هاتف ريلمي برو بلس فاست", price: 1350, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1565630916779-e303be97b6f5?w=300" },
+            { id: 10, name: "هاتف أونور السريع شبكة 5G", price: 1540, category: "phones", featured: false, img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300" },
+
+            // الحواسيب (10)
+            { id: 11, name: "ماك بوك آير M3 فائق السرعة", price: 4699, category: "laptops", featured: true, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" },
+            { id: 12, name: "لاب توب ديل XPS 13 الأنيق", price: 5200, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300" },
+            { id: 13, name: "لينوفو ثينك باد برو للأعمال", price: 3999, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300" },
+            { id: 14, name: "لاب توب إتش بي سبكتر لمس", price: 4499, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" },
+            { id: 15, name: "إيسوس راغ كمبيوتر ألعاب متطور", price: 6599, category: "laptops", featured: true, img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300" },
+            { id: 16, name: "ماك بوك برو 16 إنش جبار الميزات", price: 9499, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" },
+            { id: 17, name: "كمبيوتر مايكروسوفت سيرفس خفيف", price: 3700, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300" },
+            { id: 18, name: "لاب توب آيسر نيترو للألعاب", price: 2999, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=300" },
+            { id: 19, name: "جيمينج لابتوب إم إس آي برو", price: 5800, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=300" },
+            { id: 20, name: "لاب توب دراسة وتصفح اقتصادي", price: 1299, category: "laptops", featured: false, img: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=300" },
+
+            // الصوتيات (10)
+            { id: 21, name: "سماعة رأس لاسلكية محيطية بيس", price: 349, category: "audio", featured: true, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" },
+            { id: 22, name: "سماعات آبل إيربودز برو بلوتوث", price: 920, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=300" },
+            { id: 23, name: "مكبر صوت بلوتوث خارجي جيه بي", price: 249, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300" },
+            { id: 24, name: "ميكروفون ستوديو عالي الحساسية", price: 580, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1590608897129-79da98d15969?w=300" },
+            { id: 25, name: "سماعة سوني العازلة للضوضاء تماماً", price: 1199, category: "audio", featured: true, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" },
+            { id: 26, name: "سماعات بلوتوث رياضية خفيفة", price: 150, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=300" },
+            { id: 27, name: "مكبر صوت منزلي مساعد ذكي", price: 430, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300" },
+            { id: 28, name: "ميكروفون لاسلكي ممتاز للبث", price: 310, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1590608897129-79da98d15969?w=300" },
+            { id: 29, name: "سماعات داخل الأذن سلكية نقية", price: 79, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?w=300" },
+            { id: 30, name: "مضخم صوت وسبيكر للمسرح المنزلي", price: 850, category: "audio", featured: false, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=300" },
+
+            // الألعاب (10)
+            { id: 31, name: "جهاز بلايستيشن 5 برو الجديد", price: 2399, category: "gaming", featured: true, img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300" },
+            { id: 32, name: "يد تحكم لاسلكية احترافية مريحة", price: 280, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=300" },
+            { id: 33, name: "كيبورد ميكانيكي مخصص للمنافسات", price: 199, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300" },
+            { id: 34, name: "ماوس ألعاب سريع الدقة ليزر", price: 145, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=300" },
+            { id: 35, name: "نظارة الواقع الافتراضي أليت VR", price: 1850, category: "gaming", featured: true, img: "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?w=300" },
+            { id: 36, name: "شاشة ألعاب منحنية 240 هرتز", price: 1499, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300" },
+            { id: 37, name: "جهاز إكس بوكس سيريس X القوي", price: 2199, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=300" },
+            { id: 38, name: "كرسي ألعاب جلد مريح وصحي", price: 550, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=300" },
+            { id: 39, name: "سماعة رأس للألعاب ميكروفون نقي", price: 260, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=300" },
+            { id: 40, name: "قاعدة شحن مزدوجة للأيادي سريع", price: 99, category: "gaming", featured: false, img: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=300" },
+
+            // المنزل الذكي (10)
+            { id: 41, name: "كاميرا مراقبة ذكية داخلية بدقة HD", price: 189, category: "smart-home", featured: true, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+            { id: 42, name: "قفل ذكي للأبواب بالبصمة والكود", price: 450, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+            { id: 43, name: "شريط إضاءة ليد ذكي واي فاي", price: 95, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300" },
+            { id: 44, name: "جهاز تحكم ذكي بجميع المكيفات", price: 140, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+            { id: 45, name: "مكنسة كهربائية روبوت ذكية ذاتية", price: 1250, category: "smart-home", featured: true, img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300" },
+            { id: 46, name: "ميزان منزلي ذكي يربط بالهاتف", price: 110, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+            { id: 47, name: "حساس كاشف ذكي لتسريبات الدخان", price: 85, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300" },
+            { id: 48, name: "شاشة جدارية للتحكم بالمنزل الذكي", price: 699, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" },
+            { id: 49, name: "فيش جداري ذكي مؤقت وموفر طاقة", price: 49, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300" },
+            { id: 50, name: "جهاز تعطير الغرف الذكي التلقائي", price: 199, category: "smart-home", featured: false, img: "https://images.unsplash.com/photo-1558002038-1055907df827?w=300" }
+        ];
+
+        let cart = [];
+        let wishlist = [];
+        let isDiscountApplied = false;
+
+        // نظام التنقل الفوري الذكي والربط المتناسق
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+
+        function switchPage(pageId) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            pages.forEach(p => p.classList.remove('active'));
+            
+            const activeNav = document.querySelector(`[data-page="${pageId}"]`);
+            if (activeNav) activeNav.classList.add('active');
+            
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                switchPage(link.getAttribute('data-page'));
+            });
+        });
+
+        document.getElementById('hero-shop-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            switchPage('categories-page');
+        });
+
+        window.goToAccountPage = function() {
+            switchPage('account-page');
+        }
+
+        const cartSidebar = document.getElementById('cart-sidebar');
+        window.openCartSidebar = function() { cartSidebar.classList.add('open'); }
+        document.getElementById('close-cart').addEventListener('click', () => cartSidebar.classList.remove('open'));
+
+        // توليد الـ 50 منتج تلقائياً
+        function renderProducts() {
+            const featuredGrid = document.getElementById('featured-products');
+            const allProductsGrid = document.getElementById('all-products-grid');
+            
+            featuredGrid.innerHTML = '';
+            allProductsGrid.innerHTML = '';
+            
+            productsData.forEach(product => {
+                const isLiked = wishlist.includes(product.id) ? 'liked' : '';
+                const html = `
+                    <div class="product-card" data-cat="${product.category}">
+                        <i class="fa-solid fa-heart wishlist-heart ${isLiked}" onclick="toggleWishlist(${product.id}, this)"></i>
+                        <div class="product-img"><img src="${product.img}" alt="${product.name}"></div>
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <span class="price">${product.price} ر.س</span>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">إضافة للسلة</button>
+                        </div>
+                    </div>
+                `;
+                if(product.featured) featuredGrid.innerHTML += html;
+                allProductsGrid.innerHTML += html;
+            });
+        }
+
+        // المفضلة
+        window.toggleWishlist = function(id, element) {
+            if(wishlist.includes(id)) {
+                wishlist = wishlist.filter(favId => favId !== id);
+                element.classList.remove('liked');
+            } else {
+                wishlist.push(id);
+                element.classList.add('liked');
+            }
+            document.getElementById('wishlist-count').textContent = wishlist.length;
+        }
+
+        document.getElementById('wishlist-btn').addEventListener('click', () => {
+            alert(`قائمة أمنياتك المفضلة تحتوي حالياً على ${wishlist.length} منتج! ❤️`);
+        });
+
+        // تصنيف الأقسام
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const cat = btn.getAttribute('data-category');
+                document.querySelectorAll('#all-products-grid .product-card').forEach(card => {
+                    card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // إضافة للسلة والعمليات الحسابية
+        window.addToCart = function(id) {
+            const product = productsData.find(p => p.id === id);
+            const inCart = cart.find(item => item.id === id);
+            if(inCart) inCart.quantity++; else cart.push({...product, quantity: 1});
+            updateCartUI();
+            openCartSidebar();
+        }
+
+        document.getElementById('apply-coupon-btn').addEventListener('click', () => {
+            if (cart.length === 0) return alert('السلة فارغة حالياً!');
+            if (document.getElementById('coupon-input').value.trim().toUpperCase() === 'TECH10') {
+                isDiscountApplied = true;
+                alert('تمت إضافة خصم 10% بنجاح! 🎉');
+                updateCartUI();
+            } else {
+                alert('الكود خاطئ أو غير متوفر!');
+            }
+        });
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items');
+            container.innerHTML = '';
+            if(cart.length === 0) {
+                container.innerHTML = '<p class="empty-msg">السلة فارغة حالياً</p>';
+                document.querySelectorAll('#cart-count').forEach(el => el.textContent = '0');
+                document.getElementById('subtotal-price').textContent = '0 ر.س';
+                document.getElementById('cart-total').textContent = '0 ر.س';
+                document.getElementById('discount-row').style.display = 'none';
+                return;
+            }
+            let subtotal = 0, count = 0;
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                count += item.quantity;
+                container.innerHTML += `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px; border-bottom:1px solid #eee; padding-bottom:5px; font-size:0.8rem;">
+                        <div>
+                            <h5 style="font-weight:700; color:#333;">${item.name}</h5>
+                            <small style="color:#666;">${item.price} ر.س × ${item.quantity}</small>
+                        </div>
+                        <strong style="color:var(--primary-color); font-weight:700;">${item.price * item.quantity} ر.س</strong>
+                    </div>
+                `;
+            });
+            document.querySelectorAll('#cart-count').forEach(el => el.textContent = count);
+            document.getElementById('subtotal-price').textContent = subtotal + ' ر.س';
+            if(isDiscountApplied) {
+                let d = subtotal * 0.10;
+                document.getElementById('discount-row').style.display = 'flex';
+                document.getElementById('discount-amount').textContent = `-${d.toFixed(0)} ر.س`;
+                document.getElementById('cart-total').textContent = (subtotal - d).toFixed(0) + ' ر.س';
+            } else {
+                document.getElementById('discount-row').style.display = 'none';
+                document.getElementById('cart-total').textContent = subtotal + ' ر.س';
+            }
+        }
+
+        document.getElementById('checkout-submit-btn').addEventListener('click', () => {
+            alert('تم تأكيد طلبك بنجاح وسنقوم بالتوصيل فوراً! شكراً لك. 🎉');
+            cart = [];
+            isDiscountApplied = false;
+            updateCartUI();
+            cartSidebar.classList.remove('open');
+        });
+
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
